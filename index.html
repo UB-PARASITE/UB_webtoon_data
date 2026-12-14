@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>UB 漫畫網</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#19222d;--panel2:#202c39;--line:#344353;--text:#edf3f8;--muted:#9eacba;--accent:#a8d8e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b4c 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);background:#10151dcc;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+.brand{font-size:19px;font-weight:750;letter-spacing:.12em}.brand span{color:var(--accent)}nav{display:flex;gap:8px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:10px 15px;transition:.18s}button:hover{border-color:var(--accent);background:var(--panel2)}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.navbtn.active,.primary{background:#b9e2ee;color:#13202a;border-color:#b9e2ee;font-weight:700}
+main{max-width:1180px;margin:auto;padding:54px 24px 90px}.eyebrow{color:var(--accent);letter-spacing:.22em;font-size:12px;font-weight:700}.hero{padding:50px 0 36px}.hero h1{font-size:clamp(34px,6vw,64px);margin:12px 0 14px;letter-spacing:.06em}.hero p{color:var(--muted);line-height:1.8;max-width:620px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 18px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.episode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.episode{padding:12px;background:linear-gradient(145deg,#202d3a,#151e28);border:1px solid var(--line);border-radius:14px;text-align:left;display:flex;flex-direction:column;gap:14px}.episode img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:8px;background:#0c1117}.episode .ep-meta{display:flex;align-items:center;justify-content:space-between}.episode strong{font-size:18px}.episode small{color:var(--muted)}.episode .read{align-self:flex-start;background:transparent;color:var(--accent);border-color:#557183;padding:7px 12px}
+#reader{display:none;margin:0 -24px}.reader-top{position:sticky;top:72px;z-index:8;background:#121a23ed;border-block:1px solid var(--line);backdrop-filter:blur(12px);padding:12px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.reader-title{font-weight:700}.reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.reader-tools button{padding:8px 11px}.zoom-value{min-width:48px;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}.zoom-range{width:130px;accent-color:var(--accent)}.pages{padding:30px 0 70px;overflow-x:auto;display:flex;flex-direction:column;align-items:center;gap:0}.pages img{display:block;height:auto;max-width:none;object-fit:contain;background:#151b22}.page-loading{color:var(--muted);padding:36px}.notice{font-size:12px;color:var(--muted);line-height:1.7;margin-top:20px}.audio-status{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:760px){header{height:62px}.episode-grid{grid-template-columns:1fr 1fr}main{padding:32px 16px 60px}.hero{padding:34px 0 20px}#reader{margin:0 -16px}.reader-top{top:62px}.reader-title{width:100%}.zoom-range{width:95px}}
+@media(max-width:480px){.episode-grid{grid-template-columns:1fr}.section-head{align-items:start;gap:8px;flex-direction:column}.brand{font-size:16px}nav button{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">UB <span>WEBTOON</span></div><nav><button id="homeTab" class="navbtn active" type="button">首頁</button><button id="dimensionTab" class="navbtn" type="button">次元管理局</button></nav></header>
+<main>
+<section id="homeView">
+<div class="hero"><div class="eyebrow">UB WEBTOON ARCHIVE</div><h1>漫畫閱讀空間</h1><p>收錄 UB 原創漫畫作品。選擇上方作品分頁，即可查看話數並進入連續閱讀模式。</p></div>
+<div class="section-head"><h2>作品目錄</h2><p>目前收錄 1 部作品</p></div>
+<button class="episode" style="max-width:390px;width:100%" id="homeDimension" type="button">
+<img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/EP0.png" alt="次元管理局封面">
+<div class="ep-meta"><strong>次元管理局</strong><small>EP. 00–02</small></div><span class="read">進入作品 →</span>
+</button>
+</section>
+<section id="dimensionView" class="hidden">
+<div class="hero"><div class="eyebrow">UB ORIGINAL WEBTOON</div><h1>次元管理局</h1><p>選擇話數開始閱讀。閱讀器會依照圖片編號，由上而下排列漫畫頁面。</p></div>
+<div class="section-head"><h2>話數選擇</h2><p>共 3 話</p></div>
+<div class="episode-grid" id="episodeGrid"></div>
+<p class="notice">背景音樂會在進入本作品分頁時嘗試自動播放。若瀏覽器限制自動播放，請使用音樂控制按鈕啟動。</p>
+</section>
+<section id="reader">
+<div class="reader-top"><div class="reader-title" id="readerTitle">次元管理局 · 第 0 話</div><div class="reader-tools"><button id="backBtn" type="button">← 返回話數</button><button id="minusBtn" type="button" aria-label="縮小">−</button><input id="zoom" class="zoom-range" type="range" min="25" max="200" step="5" value="100" aria-label="閱讀縮放"><span class="zoom-value" id="zoomValue">100%</span><button id="plusBtn" type="button" aria-label="放大">＋</button><button id="resetBtn" type="button">重設</button></div></div>
+<div class="pages" id="pages"><div class="page-loading">正在載入漫畫……</div></div>
+</section>
+</main>
+<audio id="bgm" loop preload="none" src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/BGM.ogg"></audio>
+<script>
+const base='https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/';
+const episodes=[{n:0,count:6},{n:1,count:8},{n:2,count:9}];
+const $=id=>document.getElementById(id);
+let zoom=100,currentEpisode=null,minWidth=0;
+const bgm=$('bgm');
+function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='dimension');$('reader').style.display=view==='reader'?'block':'none';$('homeTab').classList.toggle('active',view==='home');$('dimensionTab').classList.toggle('active',view!=='home');}
+function enterDimension(){showView('dimension');bgm.volume=.45;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
+function makeEpisodeCards(){$('episodeGrid').innerHTML=episodes.map(ep=>'<button class="episode" type="button" data-ep="'+ep.n+'"><img loading="lazy" src="'+base+'EP'+ep.n+'.png" alt="第'+ep.n+'話預覽圖"><div class="ep-meta"><strong>第 '+ep.n+' 話</strong><small>'+ep.count+' 張圖片</small></div><span class="read">閱讀漫畫 →</span></button>').join('');$('episodeGrid').querySelectorAll('[data-ep]').forEach(btn=>btn.addEventListener('click',()=>openEpisode(Number(btn.dataset.ep))));}
+function setZoom(value){zoom=Math.max(25,Math.min(200,Number(value)));$('zoom').value=zoom;$('zoomValue').textContent=zoom+'%';applyWidths();}
+function applyWidths(){if(!minWidth)return;const width=minWidth*zoom/100;$('pages').querySelectorAll('img').forEach(img=>{img.style.width=width+'px';});}
+function openEpisode(n){currentEpisode=n;zoom=100;minWidth=0;$('zoom').value=100;$('zoomValue').textContent='100%';$('readerTitle').textContent='次元管理局 · 第 '+n+' 話';$('pages').innerHTML='';showView('reader');for(let i=1;i<=episodes.find(e=>e.n===n).count;i++){const img=new Image();img.alt='第'+n+'話 第'+i+'張';img.loading='lazy';img.decoding='async';img.src=base+'EP'+n+'/'+i+'.png';img.addEventListener('load',()=>{minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;applyWidths();});img.addEventListener('error',()=>{const err=document.createElement('div');err.className='page-loading';err.textContent='第 '+i+' 張圖片載入失敗';img.replaceWith(err);});$('pages').appendChild(img);}}
+$('homeTab').addEventListener('click',()=>showView('home'));
+$('dimensionTab').addEventListener('click',enterDimension);
+$('homeDimension').addEventListener('click',enterDimension);
+$('backBtn').addEventListener('click',()=>showView('dimension'));
+$('zoom').addEventListener('input',e=>setZoom(e.target.value));
+$('minusBtn').addEventListener('click',()=>setZoom(zoom-10));
+$('plusBtn').addEventListener('click',()=>setZoom(zoom+10));
+$('resetBtn').addEventListener('click',()=>setZoom(100));
+makeEpisodeCards();
+</script>
+</body>
+</html>
