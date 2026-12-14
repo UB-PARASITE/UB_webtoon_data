@@ -21,18 +21,17 @@ main{max-width:1180px;margin:auto;padding:54px 24px 90px}.eyebrow{color:var(--ac
 <header><div class="brand">UB <span>WEBTOON</span></div><nav><button id="homeTab" class="navbtn active" type="button">首頁</button><button id="dimensionTab" class="navbtn" type="button">次元管理局</button></nav></header>
 <main>
 <section id="homeView">
-<div class="hero"><div class="eyebrow">UB WEBTOON ARCHIVE</div><h1>漫畫閱讀空間</h1><p>收錄 UB 原創漫畫作品。選擇上方作品分頁，即可查看話數並進入連續閱讀模式。</p></div>
-<div class="section-head"><h2>作品目錄</h2><p>目前收錄 1 部作品</p></div>
+<div class="hero"><h2>UB漫畫網</h2><p>① 不確定是否支援手機模式<BR>② 可能會出現機翻內容，比較新的翻譯倒是可能會出現AI翻譯<BR>③ 漫畫的翻譯將會不斷更新，敬請期待<BR>④ 有𒌒符號/ＵＢ為翻譯者標誌，本人意見不代表漫畫內容，敬請注意</p></div>
+<div class="section-head"><h2>漫畫列表</h2></div>
 <button class="episode" style="max-width:390px;width:100%" id="homeDimension" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/EP0.png" alt="次元管理局封面">
 <div class="ep-meta"><strong>次元管理局</strong><small>EP. 00–02</small></div><span class="read">進入作品 →</span>
 </button>
 </section>
 <section id="dimensionView" class="hidden">
-<div class="hero"><div class="eyebrow">UB ORIGINAL WEBTOON</div><h1>次元管理局</h1><p>選擇話數開始閱讀。閱讀器會依照圖片編號，由上而下排列漫畫頁面。</p></div>
+<div class="hero"><div class="eyebrow">UB ORIGINAL WEBTOON</div><h1>次元管理局</h1><p>選擇話數開始閱讀。</p></div>
 <div class="section-head"><h2>話數選擇</h2><p>共 3 話</p></div>
 <div class="episode-grid" id="episodeGrid"></div>
-<p class="notice">背景音樂會在進入本作品分頁時嘗試自動播放。若瀏覽器限制自動播放，請使用音樂控制按鈕啟動。</p>
 </section>
 <section id="reader">
 <div class="reader-top"><div class="reader-title" id="readerTitle">次元管理局 · 第 0 話</div><div class="reader-tools"><button id="backBtn" type="button">← 返回話數</button><button id="minusBtn" type="button" aria-label="縮小">−</button><input id="zoom" class="zoom-range" type="range" min="25" max="200" step="5" value="100" aria-label="閱讀縮放"><span class="zoom-value" id="zoomValue">100%</span><button id="plusBtn" type="button" aria-label="放大">＋</button><button id="resetBtn" type="button">重設</button></div></div>
@@ -48,10 +47,10 @@ let zoom=100,currentEpisode=null,minWidth=0;
 const bgm=$('bgm');
 function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='dimension');$('reader').style.display=view==='reader'?'block':'none';$('homeTab').classList.toggle('active',view==='home');$('dimensionTab').classList.toggle('active',view!=='home');}
 function enterDimension(){showView('dimension');bgm.volume=.45;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
-function makeEpisodeCards(){$('episodeGrid').innerHTML=episodes.map(ep=>'<button class="episode" type="button" data-ep="'+ep.n+'"><img loading="lazy" src="'+base+'EP'+ep.n+'.png" alt="第'+ep.n+'話預覽圖"><div class="ep-meta"><strong>第 '+ep.n+' 話</strong><small>'+ep.count+' 張圖片</small></div><span class="read">閱讀漫畫 →</span></button>').join('');$('episodeGrid').querySelectorAll('[data-ep]').forEach(btn=>btn.addEventListener('click',()=>openEpisode(Number(btn.dataset.ep))));}
+function makeEpisodeCards(){$('episodeGrid').innerHTML=episodes.map(ep=>'<button class="episode" type="button" data-ep="'+ep.n+'"><img loading="lazy" src="'+base+'EP'+ep.n+'.png" alt="第'+ep.n+'話預覽圖"><div class="ep-meta"><strong>第'+ep.n+'話</strong></div><span class="read">閱讀漫畫 →</span></button>').join('');$('episodeGrid').querySelectorAll('[data-ep]').forEach(btn=>btn.addEventListener('click',()=>openEpisode(Number(btn.dataset.ep))));}
 function setZoom(value){zoom=Math.max(25,Math.min(200,Number(value)));$('zoom').value=zoom;$('zoomValue').textContent=zoom+'%';applyWidths();}
 function applyWidths(){if(!minWidth)return;const width=minWidth*zoom/100;$('pages').querySelectorAll('img').forEach(img=>{img.style.width=width+'px';});}
-function openEpisode(n){currentEpisode=n;zoom=100;minWidth=0;$('zoom').value=100;$('zoomValue').textContent='100%';$('readerTitle').textContent='次元管理局 · 第 '+n+' 話';$('pages').innerHTML='';showView('reader');for(let i=1;i<=episodes.find(e=>e.n===n).count;i++){const img=new Image();img.alt='第'+n+'話 第'+i+'張';img.loading='lazy';img.decoding='async';img.src=base+'EP'+n+'/'+i+'.png';img.addEventListener('load',()=>{minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;applyWidths();});img.addEventListener('error',()=>{const err=document.createElement('div');err.className='page-loading';err.textContent='第 '+i+' 張圖片載入失敗';img.replaceWith(err);});$('pages').appendChild(img);}}
+function openEpisode(n){currentEpisode=n;zoom=100;minWidth=0;$('zoom').value=100;$('zoomValue').textContent='100%';$('readerTitle').textContent='次元管理局 · 第'+n+'話';$('pages').innerHTML='';showView('reader');for(let i=1;i<=episodes.find(e=>e.n===n).count;i++){const img=new Image();img.alt='第'+n+'話 第'+i+'張';img.loading='lazy';img.decoding='async';img.src=base+'EP'+n+'/'+i+'.png';img.addEventListener('load',()=>{minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;applyWidths();});img.addEventListener('error',()=>{const err=document.createElement('div');err.className='page-loading';err.textContent='第 '+i+' 張圖片載入失敗';img.replaceWith(err);});$('pages').appendChild(img);}}
 $('homeTab').addEventListener('click',()=>showView('home'));
 $('dimensionTab').addEventListener('click',enterDimension);
 $('homeDimension').addEventListener('click',enterDimension);
